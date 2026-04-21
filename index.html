@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Performing Food – Rares Craiut</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f0e8;
+      --ink: #1a1612;
+      --accent: #8b2e00;
+      --muted: #6b6057;
+      --line: #c8bfb0;
+      --hover: #f0e8d8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'IM Fell English', Georgia, serif;
+      min-height: 100vh;
+      opacity: 0;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    /* LANG TOGGLE */
+    #lang-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 0.6rem 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lang-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-btn:first-child { border-right: none; }
+    .lang-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .lang-btn:hover:not(.active) { background: var(--hover); color: var(--ink); }
+
+    /* LAYOUT */
+    .wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 6rem 2rem 4rem;
+    }
+
+    /* HEADER */
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .site-title {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: normal;
+      font-style: italic;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
+
+    .site-subtitle {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+    }
+
+    .epigraph {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 1.05rem;
+      border-left: 2px solid var(--accent);
+      padding-left: 1rem;
+      max-width: 520px;
+    }
+
+    /* NAV */
+    nav {
+      margin-bottom: 3.5rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 0;
+    }
+
+    nav ul li::after {
+      content: ' /';
+      color: var(--line);
+      margin: 0 0.5rem;
+    }
+    nav ul li:last-child::after { content: ''; }
+
+    nav a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent); }
+
+    /* SECTIONS */
+    section {
+      margin-bottom: 4rem;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: normal;
+      font-style: italic;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      max-width: 680px;
+    }
+
+    p.mono {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    /* COMPLEX GRID */
+    .complex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin-top: 1.5rem;
+    }
+
+    .complex-item {
+      background: var(--bg);
+      padding: 1.2rem 1rem;
+      transition: background 0.2s;
+    }
+    .complex-item:hover { background: var(--hover); }
+
+    .complex-item .year {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.4rem;
+    }
+
+    .complex-item .name {
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .complex-item .desc {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* PUBLICATIONS */
+    .pub-list {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .pub-list li {
+      border-top: 1px solid var(--line);
+      padding: 1rem 0;
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 1rem;
+    }
+
+    .pub-list li:last-child { border-bottom: 1px solid var(--line); }
+
+    .pub-year {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding-top: 0.15rem;
+    }
+
+    .pub-title {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .pub-venue {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* CONTACT */
+    .contact-block {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .contact-block a {
+      color: var(--bg);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+    }
+
+    .contact-block p {
+      color: var(--bg);
+      font-size: 0.95rem;
+      margin-bottom: 0.8rem;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 1.5rem;
+      margin-top: 4rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* LANG SWITCHING */
+    [data-lang] { display: none; }
+    body.lang-en [data-lang="en"] { display: block; }
+    body.lang-en [data-lang="en-inline"] { display: inline; }
+    body.lang-fr [data-lang="fr"] { display: block; }
+    body.lang-fr [data-lang="fr-inline"] { display: inline; }
+
+    /* show grid items regardless */
+    .complex-item [data-lang],
+    .pub-list [data-lang],
+    li [data-lang] { display: inline; }
+
+    @media (max-width: 600px) {
+      .wrapper { padding: 5rem 1.2rem 3rem; }
+      .pub-list li { grid-template-columns: 1fr; gap: 0.2rem; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body class="lang-en">
+
+  <!-- LANGUAGE BAR -->
+  <div id="lang-bar">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('fr')">FR</button>
+  </div>
+
+  <div class="wrapper">
+
+    <!-- HEADER -->
+    <header>
+      <div class="site-subtitle">
+        <span data-lang="en-inline">Practice-based research — food performance — embodied knowledge</span>
+        <span data-lang="fr-inline">Recherche-création — performance alimentaire — savoirs incorporés</span>
+      </div>
+      <h1 class="site-title">Performing Food</h1>
+      <p class="epigraph">"Now they even use machines to shred cabbage. No more soul in their food."</p>
+    </header>
+
+    <!-- NAV -->
+    <nav>
+      <ul>
+        <li><a href="#about">
+          <span data-lang="en-inline">About</span>
+          <span data-lang="fr-inline">À propos</span>
+        </a></li>
+        <li><a href="#complex">ComPlex</a></li>
+        <li><a href="#phd">
+          <span data-lang="en-inline">PhD Research</span>
+          <span data-lang="fr-inline">Recherche doctorale</span>
+        </a></li>
+        <li><a href="#gestes">Gestes Alimentaires</a></li>
+        <li><a href="#publications">
+          <span data-lang="en-inline">Publications</span>
+          <span data-lang="fr-inline">Publications</span>
+        </a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-label">
+        <span data-lang="en-inline">About</span>
+        <span data-lang="fr-inline">À propos</span>
+      </div>
+
+      <div data-lang="en">
+        <p>I am Rares Craiut — artist, researcher, and trained chocolatier-baker working at the intersection of food performance, embodied knowledge, and practice-based research. My work investigates how alimentary gestures carry and transmit memory, culture, and political history.</p>
+        <p>I am a PhD candidate jointly supervised by <em>ERG (École de Recherche Graphique)</em> and the <em>Université de Liège</em>, with Bobby Baker as external coordinator. My research focuses on 1980s socialist Romania — reconstructing the alimentary gestures of scarcity, domesticity, and collective ritual through performance and artistic practice.</p>
+        <p>I co-founded <em>Coopérative Amandine</em> in Brussels — a mutualized artisan chocolate workshop and pedagogical project — which extends the research into living practice and transmission.</p>
+      </div>
+
+      <div data-lang="fr">
+        <p>Je suis Rares Craiut — artiste, chercheur et chocolatier-boulanger de formation, travaillant à l'intersection de la performance alimentaire, des savoirs incorporés et de la recherche-création. Mon travail explore comment les gestes alimentaires portent et transmettent la mémoire, la culture et l'histoire politique.</p>
+        <p>Je suis doctorant en cotutelle entre l'<em>ERG (École de Recherche Graphique)</em> et l'<em>Université de Liège</em>, avec Bobby Baker comme coordinatrice externe. Ma recherche porte sur la Roumanie socialiste des années 1980 — reconstruire les gestes alimentaires de la pénurie, de la domesticité et du rituel collectif à travers la performance et la pratique artistique.</p>
+        <p>J'ai co-fondé la <em>Coopérative Amandine</em> à Bruxelles — un atelier artisanal de chocolat mutualisé et un projet pédagogique — qui prolonge la recherche dans une pratique vivante de transmission.</p>
+      </div>
+    </section>
+
+    <!-- COMPLEX SERIES -->
+    <section id="complex">
+      <div class="section-label">ComPlex</div>
+
+      <div data-lang="en">
+        <h2>A decade-long investigation of socialist-era Romanian shops</h2>
+        <p>ComPlex is the overarching artistic framework of my practice — a series of performance works each centred on a different type of socialist Romanian commercial space, using food as the medium for reconstructing embodied experience, collective memory, and political history.</p>
+      </div>
+
+      <div data-lang="fr">
+        <h2>Une investigation décennale des commerces de la Roumanie socialiste</h2>
+        <p>ComPlex est le cadre artistique global de ma pratique — une série d'œuvres de performance centrées chacune sur un type différent d'espace commercial roumain socialiste, utilisant l'alimentation comme médium pour reconstruire l'expérience incorporée, la mémoire collective et l'histoire politique.</p>
+      </div>
+
+      <div class="complex-grid">
+        <div class="complex-item">
+          <div class="year">2014 →</div>
+          <div class="name">AlimenTara</div>
+          <div class="desc">
+            <span data-lang="en-inline">The alimentary shop — scarcity, queuing, rationing</span>
+            <span data-lang="fr-inline">L'alimentar socialiste — pénurie, files d'attente, rationnement</span>
+          </div>
+        </div>
+        <div class="complex-item">
+          <div class="year">2018 →</div>
+          <div class="name">CofetARia</div>
+          <div class="desc">
+            <span data-lang="en-inline">The confectionery — sweetness, desire, socialist luxury</span>
+            <span data-lang="fr-inline">La confiserie — douceur, désir, luxe socialiste</span>
+          </div>
+        </div>
+        <div class="complex-item">
+          <div class="year">2018 →</div>
+          <div class="name">GospodinA</div>
+          <div class="desc">
+            <span data-lang="en-inline">The domestic kitchen — women's labour, recipe as score</span>
+            <span data-lang="fr-inline">La cuisine domestique — travail féminin, recette comme partition</span>
+          </div>
+        </div>
+        <div class="complex-item">
+          <div class="year">ongoing</div>
+          <div class="name">Gostat</div>
+          <div class="desc">
+            <span data-lang="en-inline">State agriculture — land, collectivization, soil</span>
+            <span data-lang="fr-inline">L'agriculture d'État — terre, collectivisation, sol</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHD -->
+    <section id="phd">
+      <div class="section-label">
+        <span data-lang="en-inline">PhD Research</span>
+        <span data-lang="fr-inline">Recherche doctorale</span>
+      </div>
+
+      <div data-lang="en">
+        <h2>Alimentary gestures, embodied knowledge, and the food crisis in 1980s socialist Romania</h2>
+        <p>My doctoral research is a practice-based investigation into how gestures of food preparation and consumption in 1980s Romania carry and transmit embodied knowledge — across time, across generations, and across the archive/repertoire divide theorised by Diana Taylor.</p>
+        <p>Working with Bobby Baker's durational practice, Richard Schechner's restored behaviour, and expanded animation theory, I reconstruct what cannot be documented: the felt experience of cooking under scarcity, the choreography of collective ritual, the taste of something that no longer exists.</p>
+        <p>The research develops a vocabulary for alimentary gesture as minimal unit of performance — moving from what I call the <em>taster</em> (the smallest legible bite of meaning) toward full speculative and documentary meal-compositions.</p>
+        <p class="mono">Supervisors: Michel Delville, Alexander Schellow (ULiège / ERG) — External coordinator: Bobby Baker — Institutions: ERG Brussels / Université de Liège</p>
+      </div>
+
+      <div data-lang="fr">
+        <h2>Gestes alimentaires, savoirs incorporés et crise alimentaire dans la Roumanie socialiste des années 1980</h2>
+        <p>Ma recherche doctorale est une investigation par la pratique sur la manière dont les gestes de préparation et de consommation alimentaire dans la Roumanie des années 1980 portent et transmettent des savoirs incorporés — à travers le temps, les générations, et la division archive/répertoire théorisée par Diana Taylor.</p>
+        <p>En travaillant avec la pratique duratoire de Bobby Baker, le comportement restauré de Richard Schechner et la théorie élargie de l'animation, je reconstruis ce qui ne peut être documenté : l'expérience sensible de cuisiner sous la pénurie, la chorégraphie du rituel collectif, le goût de quelque chose qui n'existe plus.</p>
+        <p>La recherche développe un vocabulaire du geste alimentaire comme unité minimale de performance — depuis ce que j'appelle le <em>taster</em> (la plus petite bouchée lisible de sens) jusqu'aux compositions-repas spéculatives et documentaires.</p>
+        <p class="mono">Directeurs : Michel Delville, Alexander Schellow (ULiège / ERG) — Coordinatrice externe : Bobby Baker — Institutions : ERG Bruxelles / Université de Liège</p>
+      </div>
+    </section>
+
+    <!-- GESTES ALIMENTAIRES -->
+    <section id="gestes">
+      <div class="section-label">Gestes Alimentaires</div>
+
+      <div data-lang="en">
+        <h2>Collaborative artistic research into everyday alimentary gestures</h2>
+        <p>An open collaborative research project inviting artists, students, and researchers to develop a contemplative attention to gestures of food — in professional kitchens, teaching spaces, and private domestic contexts. Each phase of research moves toward moments of public dialogue, performance, and publication.</p>
+        <p>The project is currently active and open to new collaborators. If you wish to participate, write to <a href="mailto:cook@performingfood.com">cook@performingfood.com</a> with a short description of your practice and a brief observation (150–200 words) of an alimentary gesture you have witnessed or performed.</p>
+        <p class="mono">Research calendar: autumn/winter 2025 — professional kitchens / spring 2026 — pedagogical spaces / summer 2026 — Romania residency (Timișoara)</p>
+      </div>
+
+      <div data-lang="fr">
+        <h2>Recherche artistique collaborative sur les gestes alimentaires quotidiens</h2>
+        <p>Un projet de recherche collaboratif ouvert, invitant artistes, étudiant·e·s et chercheur·e·s à développer une attention contemplative aux gestes alimentaires — dans les cuisines professionnelles, les espaces d'enseignement et les contextes domestiques intimes. Chaque phase de recherche débouche sur des moments de dialogue public, de performance et de publication.</p>
+        <p>Le projet est actuellement actif et ouvert à de nouveaux collaborateurs. Pour participer, écrivez à <a href="mailto:cook@performingfood.com">cook@performingfood.com</a> avec une courte présentation de votre pratique et une observation (150–200 mots) d'un geste alimentaire que vous avez observé ou pratiqué.</p>
+        <p class="mono">Calendrier de recherche : automne/hiver 2025 — cuisines professionnelles / printemps 2026 — espaces pédagogiques / été 2026 — résidence en Roumanie (Timișoara)</p>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications">
+      <div class="section-label">
+        <span data-lang="en-inline">Publications &amp; Presentations</span>
+        <span data-lang="fr-inline">Publications &amp; Présentations</span>
+      </div>
+
+      <ul class="pub-list">
+        <li>
+          <div class="pub-year">2026</div>
+          <div>
+            <div class="pub-title">
+              <span data-lang="en-inline">Food and Techne – Technology, Techniques and Technicalities in Performance: Reenacting Gestures and Recipes from 1980s Home Cooking during the Food Crisis in Socialist Romania</span>
+              <span data-lang="fr-inline">Food and Techne – Technologie, techniques et technicités en performance : rejouer les gestes et recettes de la cuisine domestique des années 1980 pendant la crise alimentaire en Roumanie socialiste</span>
+            </div>
+            <div class="pub-venue">Dublin Gastronomy Symposium — May 2026</div>
+          </div>
+        </li>
+        <li>
+          <div class="pub-year">2026</div>
+          <div>
+            <div class="pub-title">
+              <span data-lang="en-inline">12-Minute Sequence — presentation at Ecstatic Truth X</span>
+              <span data-lang="fr-inline">12-Minute Sequence — présentation à Ecstatic Truth X</span>
+            </div>
+            <div class="pub-venue">Vienna — April 2026</div>
+          </div>
+        </li>
+        <li>
+          <div class="pub-year">2022</div>
+          <div>
+            <div class="pub-title">
+              <span data-lang="en-inline">Imaginative Companions</span>
+              <span data-lang="fr-inline">Imaginative Companions</span>
+            </div>
+            <div class="pub-venue">Oxford Food Symposium Papers — Oxford Symposium on Food and Cookery</div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-label">Contact</div>
+
+      <div data-lang="en">
+        <p>For collaboration, research enquiries, or to participate in Gestes Alimentaires:</p>
+      </div>
+      <div data-lang="fr">
+        <p>Pour toute collaboration, question de recherche, ou pour participer à Gestes Alimentaires :</p>
+      </div>
+
+      <div class="contact-block">
+        <p><a href="mailto:cook@performingfood.com">cook@performingfood.com</a></p>
+        <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:#c8bfb0;margin-bottom:0;">
+          <span data-lang="en-inline">Based in Brussels, Belgium</span>
+          <span data-lang="fr-inline">Basé à Bruxelles, Belgique</span>
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <span>Rares Craiut — performingfood.com</span>
+      <span>
+        <span data-lang="en-inline">Practice-based research, ERG / Université de Liège</span>
+        <span data-lang="fr-inline">Recherche-création, ERG / Université de Liège</span>
+      </span>
+    </footer>
+
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+      });
+      localStorage.setItem('pf-lang', lang);
+    }
+
+    // Restore preference
+    const saved = localStorage.getItem('pf-lang');
+    if (saved) setLang(saved);
+    else {
+      const browser = navigator.language.startsWith('fr') ? 'fr' : 'en';
+      setLang(browser);
+    }
+  </script>
+</body>
+</html>
